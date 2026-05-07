@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Product</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="form-container">
+
+    <div class="form-card">
+
+        <h1>✏ Edit Product</h1>
+
+        <form method="POST">
+
+            <label>Product Name</label>
+
+            <input type="text"
+            name="product_name"
+            value="{{ product.product_name }}"
+            required>
+
+            <label>Price</label>
+
+            <input type="number"
+            name="product_price"
+            value="{{ product.product_price }}"
+            required>
+
+            <label>Stock</label>
+
+            <input type="number"
+            name="product_stock"
+            value="{{ product.product_stock }}"
+            required>
+
+            <label>Description</label>
+
+            <textarea
+            name="product_description"
+            rows="4">{{ product.product_description }}</textarea>
+
+            <label>Image URL</label>
+
+            <input type="text"
+            name="product_image_url"
+            value="{{ product.product_image_url }}">
+
+            <label>Category</label>
+
+            <select name="category_id">
+
+                {% for category in categories %}
+
+                <option
+                value="{{ category.category_id }}"
+
+                {% if category.category_id ==
+                product.category_id %}
+                selected
+                {% endif %}
+                >
+
+                {{ category.category_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <div class="form-buttons">
+
+                <button type="submit"
+                class="save-btn">
+
+                    💾 Update Product
+
+                </button>
+
+                <a href="/"
+                class="back-btn">
+
+                    ⬅ Back
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+</html>

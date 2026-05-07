@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Gaming Gear Shop</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <h1>🎮 Gaming Gear Shop</h1>
+
+        <p>
+            Premium Gaming Accessories For Gamers
+        </p>
+
+    </div>
+
+    <!-- TOP MENU -->
+    <div class="top-menu">
+
+        <a href="/">🏠 All Products</a>
+
+        <a href="/add">➕ Add Product</a>
+
+    </div>
+
+    <!-- CATEGORY FILTER -->
+    <div class="category-filter">
+
+        <a href="/">All</a>
+
+        {% for category in categories %}
+
+            <a href="/?category={{ category.category_id }}">
+                {{ category.category_name }}
+            </a>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- PRODUCT SECTION -->
+    <h2 class="section-title">
+        Our Gaming Gear
+    </h2>
+
+    <div class="product-container">
+
+        {% for product in products %}
+
+        <div class="card">
+
+            <img
+            src="{{ product.product_image_url }}"
+            alt="product image">
+
+            <div class="card-body">
+
+                <span class="category-badge">
+                    {{ product.category_name }}
+                </span>
+
+                <h3>{{ product.product_name }}</h3>
+
+                <p class="price">
+                    ฿{{ product.product_price }}
+                </p>
+
+                <p class="stock">
+                    📦 {{ product.product_stock }}
+                    items available
+                </p>
+
+                <p class="description">
+                    {{ product.product_description }}
+                </p>
+
+                <div class="button-group">
+
+                    <a
+                    class="edit-btn"
+                    href="/edit/{{ product.product_id }}">
+                        ✏ Edit
+                    </a>
+
+                    <a
+                    class="delete-btn"
+                    href="/delete/{{ product.product_id }}">
+                        🗑 Delete
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+</body>
+</html>
